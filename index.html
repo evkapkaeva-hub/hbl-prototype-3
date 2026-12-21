@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F5F5">
+  <meta name="description" content="Health Better Level. Проверенная формула. Проверенное качество. Предсказуемый результат.">
+  <title>HBL – Health Better Level</title>
+  <style>
+    :root{--ink:#232323;--muted:#747474;--paper:#F5F5F5;--white:#fff;--line:#E2E2E2;--navy:#323232;--blue:#5F5F5F;--wine:#434343;--sage:#757575;--shadow:0 18px 50px rgba(41,41,41,.08);--radius:22px;--content:1240px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font-family:Inter,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}body.menu-open{overflow:hidden}
+    a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{color:inherit}:focus-visible{outline:3px solid #8D8D8D;outline-offset:3px}::selection{background:#E4E4E4;color:var(--ink)}
+    .container{width:min(var(--content),calc(100% - 64px));margin-inline:auto}.topline{min-height:32px;display:flex;align-items:center;justify-content:center;gap:9px;color:#F4F4F4;background:var(--navy);font-size:11px;letter-spacing:.08em;text-transform:uppercase}.topline-dot{width:5px;height:5px;border-radius:50%;background:#BBBBBB}
+    .site-header{position:sticky;top:0;z-index:20;background:rgba(245,245,245,.93);border-bottom:1px solid rgba(50,50,50,.08);backdrop-filter:blur(14px)}.header-inner{width:min(var(--content),calc(100% - 64px));min-height:78px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:32px}
+    .brand-mark{display:inline-flex;align-items:center;width:150px;min-width:120px}.brand-mark img{width:100%;height:auto;display:block;filter:grayscale(1) brightness(0)}.main-nav{display:flex;align-items:center;gap:clamp(24px,3.2vw,48px)}.main-nav a{color:#4E4E4E;font-size:14px;transition:color .2s ease}.main-nav a:hover{color:var(--blue)}.header-actions{display:flex;align-items:center;gap:12px}
+    .menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:transparent;cursor:pointer}
+    .button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:10px;padding:0 22px;border:1px solid transparent;border-radius:999px;background:var(--navy);color:white;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s ease,transform .2s ease,border-color .2s ease}
+    .button:hover{background:#434343;transform:translateY(-1px)}.button.secondary{color:var(--navy);background:transparent;border-color:#C5C5C5}.button.secondary:hover{background:#F1F1F1;border-color:var(--navy)}.button.small{min-height:42px;padding-inline:17px;font-size:13px}.button.light{background:white;color:var(--navy)}.button.light:hover{background:#F0F0F0}.button.full{width:100%}
+    .route{display:none;min-height:62vh}.route.is-active{display:block}.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 20px;color:var(--navy);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.eyebrow-mark{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+    .section{padding:104px 0}.section.compact{padding:72px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:36px}.section-head h2,.page-heading h1{margin:0;color:var(--ink);font-size:clamp(32px,4vw,52px);line-height:1.07;letter-spacing:-.045em;font-weight:600}.section-head p,.page-heading p{max-width:520px;margin:14px 0 0;color:var(--muted);font-size:16px;line-height:1.65}.section-kicker{margin:0 0 12px;color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    /* Tilda-style AutoScale: 1200 × 550 px base artboard, full viewport width, 24:11 ratio. */
+    .hero-wrap{padding:0}.hero-stage{position:relative;container-type:inline-size;width:100%;aspect-ratio:24/11;margin-inline:auto;overflow:hidden;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;padding:4cqw;border-radius:0;background:radial-gradient(ellipse at 82% 15%,rgba(255,255,255,.92) 0,rgba(255,255,255,0) 38%),linear-gradient(118deg,#F0F0F0 0%,#EFEFEF 49%,#E9E9E9 100%);box-shadow:0 1.5cqw 4cqw rgba(41,41,41,.08);isolation:isolate}
+    .hero-stage::before{content:"";position:absolute;z-index:-1;width:48cqw;aspect-ratio:1;right:-9cqw;top:-18cqw;border:1px solid rgba(50,50,50,.1);border-radius:50%;box-shadow:0 0 0 3cqw rgba(255,255,255,.17),0 0 0 7cqw rgba(255,255,255,.11)}
+    .hero-copy{position:relative;z-index:2;max-width:100%}.hero-copy .eyebrow{margin-bottom:1.5cqw;font-size:1cqw}.hero-copy h1{max-width:none;margin:0;color:var(--navy);font-family:Inter,sans-serif;font-size:3.3cqw;font-weight:400;line-height:1.08;letter-spacing:-.045em}.hero-title-line{display:block;white-space:nowrap}
+    .hero-copy>p:not(.eyebrow){max-width:38cqw;margin:1.4cqw 0 0;color:#5B5B5B;font-size:1.25cqw;line-height:1.6}.hero-buttons{display:flex;flex-wrap:wrap;gap:.9cqw;margin-top:2cqw}.hero-buttons .button{min-height:4cqw;padding-inline:1.85cqw;font-size:1.16cqw}.hero-note{display:flex;align-items:center;gap:.8cqw;margin-top:2.2cqw;color:#707070;font-size:.95cqw}.hero-note span{display:inline-block;width:1.9cqw;height:1px;background:#AEAEAE}
+    .hero-art{position:relative;z-index:1;width:100%;height:100%;min-width:0;display:grid;place-items:center}.hero-ornament{position:absolute;width:76%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 42% 42%,#F8F8F8 0 42%,#E6E6E6 42.2% 42.5%,transparent 42.7%),linear-gradient(145deg,rgba(95,95,95,.12),rgba(67,67,67,.08));box-shadow:inset 0 0 0 1px rgba(50,50,50,.08)}
+    .hero-bottle{position:relative;z-index:2;width:49%;filter:drop-shadow(0 2.2cqw 2.2cqw rgba(36,36,36,.18));transform:rotate(-5deg) translateY(3%)}.hero-bottle img{display:block;width:100%;height:auto}
+    .hero-tag{position:absolute;z-index:3;right:2%;top:20%;padding:1cqw 1.25cqw;border:1px solid rgba(50,50,50,.1);border-radius:1.2cqw;background:rgba(255,255,255,.9);box-shadow:0 1cqw 2.5cqw rgba(41,41,41,.08);color:var(--navy);font-size:1cqw;line-height:1.25}.hero-tag b{display:block;margin-bottom:.33cqw;font-size:1.05em}.hero-side-note{position:absolute;z-index:3;left:3%;bottom:12%;max-width:13.5cqw;color:#707070;font-size:.85cqw;line-height:1.45}.hero-side-note strong{display:block;margin-bottom:.25cqw;color:var(--navy);font-size:1.05em}
+    .concept-ribbon{position:absolute;z-index:2;top:1.2cqw;left:1.2cqw;padding:.5cqw .85cqw;border:1px solid rgba(50,50,50,.1);border-radius:999px;background:rgba(255,255,255,.82);color:#6F6F6F;font-size:.8cqw;letter-spacing:.02em;backdrop-filter:blur(8px)}
+    .hero-bottom{width:min(var(--content),calc(100% - 64px));margin:18px auto 0;padding:18px 0 32px;display:flex;justify-content:space-between;gap:20px;color:#7B7B7B;font-size:12px}.hero-bottom span{display:inline-flex;align-items:center;gap:8px}.hero-bottom i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+    .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.product-card{display:flex;min-width:0;flex-direction:column;padding:14px;border:1px solid var(--line);border-radius:18px;background:#fff;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}.product-card:hover{transform:translateY(-4px);border-color:#CCCCCC;box-shadow:0 14px 34px rgba(41,41,41,.09)}.product-card:focus-visible{outline-offset:2px}
+    .packshot{position:relative;display:grid;min-height:220px;place-items:center;overflow:hidden;border-radius:12px;background:linear-gradient(145deg,#F1F1F1,#E9E9E9)}.packshot::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.47)}.packshot img{position:relative;z-index:1;width:min(48%,148px);max-height:200px;height:auto;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(35,35,35,.14))}.coming-label{position:absolute;z-index:2;top:12px;left:12px;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.82);color:#6F6F6F;font-size:10px}
+    .product-card-body{display:flex;flex:1;flex-direction:column;padding:17px 4px 4px}.product-type{margin:0 0 7px;color:var(--blue);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.product-card h3{margin:0;color:var(--ink);font-size:17px;line-height:1.27;font-weight:600}.product-card p{margin:9px 0 15px;color:var(--muted);font-size:13px;line-height:1.5}.card-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;color:var(--navy);font-size:13px;font-weight:700}.card-link span:last-child{display:grid;width:30px;height:30px;place-items:center;border:1px solid #E0E0E0;border-radius:50%;transition:background .2s ease,color .2s ease}.product-card:hover .card-link span:last-child{color:white;background:var(--navy)}.text-link{display:inline-flex;align-items:center;gap:10px;color:var(--navy);font-size:14px;font-weight:700}.text-link:hover{color:var(--blue)}.text-link .arrow{transition:transform .2s ease}.text-link:hover .arrow{transform:translateX(4px)}
+    .brand-section{background:#EBEBEB}.brand-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:9%;align-items:center}.brand-stamp{min-height:400px;display:grid;place-items:center;overflow:hidden;border-radius:var(--radius);background:radial-gradient(circle at 55% 40%,rgba(255,255,255,.9),rgba(255,255,255,0) 48%),linear-gradient(145deg,#E4E4E4,#E4E4E4)}.brand-stamp img{width:min(74%,310px);height:auto;filter:grayscale(1) brightness(0)}
+    .brand-copy h2{margin:0;color:var(--navy);font-family:Inter,sans-serif;font-size:clamp(36px,4.2vw,58px);font-weight:400;line-height:1.03;letter-spacing:-.04em}.brand-copy>p{max-width:610px;margin:21px 0 0;color:#5B5B5B;font-size:16px;line-height:1.7}.brand-signature{display:flex;align-items:center;gap:12px;margin-top:30px;color:var(--navy);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.brand-signature::before{content:"";width:31px;height:1px;background:var(--blue)}
+    .values-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}.value-card{min-height:206px;padding:22px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.68)}.value-icon-placeholder{display:block;width:36px;height:36px;margin-bottom:24px;border-radius:50%;background:#D3D3D3}.value-card h3{margin:0;color:var(--navy);font-size:16px;line-height:1.28}.value-card p{margin:9px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+    .contact-band{position:relative;display:grid;grid-template-columns:.75fr 1.25fr;align-items:start;gap:34px;padding:48px 52px;overflow:hidden;border-radius:22px;background:var(--navy);color:white}.contact-band::after{content:"";position:absolute;width:270px;height:270px;right:20%;top:-160px;border:1px solid rgba(255,255,255,.15);border-radius:50%;box-shadow:0 0 0 36px rgba(255,255,255,.04),0 0 0 80px rgba(255,255,255,.025)}.contact-band>div,.contact-band>form{position:relative;z-index:1}.contact-band .eyebrow{color:#D2D2D2}.contact-copy h2{max-width:600px;margin:0;font-family:Inter,sans-serif;font-size:clamp(32px,4vw,48px);font-weight:400;line-height:1.04;letter-spacing:-.04em}
+    .page-top{padding:54px 0 20px}.breadcrumbs{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:25px;color:#8B8B8B;font-size:12px}.breadcrumbs a:hover{color:var(--navy)}.page-heading{padding:22px 0 34px}.page-heading h1{font-family:Inter,sans-serif;font-weight:400}.catalog-tools{display:grid;gap:17px;margin:0 0 22px}.catalog-search{position:relative;display:block;width:min(100%,480px)}.catalog-search input{width:100%;height:48px;padding:0 46px 0 17px;border:1px solid #DCDCDC;border-radius:999px;background:#fff;color:var(--ink);font-size:14px;outline:none}.catalog-search input:focus{border-color:#777;box-shadow:0 0 0 3px rgba(50,50,50,.08)}.catalog-search input::placeholder{color:#999}.catalog-search-icon{position:absolute;top:50%;right:17px;width:16px;height:16px;transform:translateY(-50%);color:#777;pointer-events:none}.filters{display:flex;flex-wrap:wrap;gap:9px;margin:0}.filter-chip{min-height:39px;padding:0 17px;border:1px solid #DCDCDC;border-radius:999px;background:transparent;color:#5B5B5B;font-size:13px;cursor:pointer;transition:.2s ease}.filter-chip:hover,.filter-chip.is-active{color:white;border-color:var(--navy);background:var(--navy)}.filter-chip:focus-visible{outline:3px solid #8D8D8D;outline-offset:3px}.catalog-count{margin:0 0 18px;color:var(--muted);font-size:13px}.catalog-grid{padding-bottom:90px}.catalog-empty{grid-column:1/-1;padding:38px 24px;border:1px solid var(--line);border-radius:18px;background:#fff;color:var(--muted);text-align:center}
+    .product-detail-wrap{padding:35px 0 90px}.product-main{display:grid;grid-template-columns:minmax(340px,.9fr) minmax(0,1.1fr);gap:clamp(38px,7vw,96px);align-items:center;padding:22px 0 64px}.product-large-visual{position:relative;display:grid;min-height:485px;place-items:center;overflow:hidden;border-radius:22px;background:linear-gradient(145deg,#F0F0F0,#E8E8E8)}.product-large-visual::before{content:"";position:absolute;width:72%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.58)}.product-large-visual img{position:relative;z-index:1;width:min(65%,285px);height:auto;filter:drop-shadow(0 18px 20px rgba(35,35,35,.16))}
+    .product-detail-copy .eyebrow{margin-bottom:13px}.product-detail-copy h1{margin:0;color:var(--navy);font-family:Inter,sans-serif;font-size:clamp(36px,5vw,62px);font-weight:400;line-height:1.02;letter-spacing:-.04em}.product-summary{max-width:570px;margin:17px 0 25px;color:#636363;font-size:16px;line-height:1.65}.product-facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:0 0 25px;border-top:1px solid var(--line)}.fact{min-height:72px;padding:15px 12px 15px 0;border-bottom:1px solid var(--line)}.fact dt{margin:0 0 4px;color:#8B8B8B;font-size:11px}.fact dd{margin:0;color:var(--ink);font-size:14px;font-weight:600}.purchase-row{display:flex;flex-wrap:wrap;gap:10px}.non-medicine{margin:21px 0 0;color:#8B8B8B;font-size:12px}
+    .product-tabs{border-top:1px solid var(--line)}.tab-list{display:flex;flex-wrap:wrap;gap:22px;border-bottom:1px solid var(--line)}.tab-button{position:relative;min-height:58px;padding:0 3px;border:0;background:transparent;color:#707070;font-size:14px;cursor:pointer}.tab-button::after{content:"";position:absolute;right:0;bottom:-1px;left:0;height:2px;background:transparent}.tab-button[aria-selected=true]{color:var(--navy);font-weight:700}.tab-button[aria-selected=true]::after{background:var(--blue)}.tab-panel{max-width:800px;min-height:150px;padding:28px 0;color:#5B5B5B;font-size:15px;line-height:1.75}.tab-panel h2{margin:0 0 11px;color:var(--ink);font-size:20px}.tab-panel p{margin:0 0 12px}.document-list{display:grid;gap:10px;max-width:540px}.document-item{padding:15px 18px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--muted);font-size:14px}
+    .contact-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:7%;align-items:start;padding:24px 0 96px}.contact-aside{padding:28px 0}.contact-aside h2{margin:0;color:var(--navy);font-family:Inter,sans-serif;font-size:42px;font-weight:400;line-height:1.05;letter-spacing:-.035em}.contact-aside p{max-width:350px;margin:16px 0 0;color:var(--muted);font-size:15px;line-height:1.65}.contact-aside .brand-mark{margin-top:32px;width:128px}
+    .contact-form{padding:clamp(24px,4vw,45px);border:1px solid var(--line);border-radius:22px;background:white;box-shadow:var(--shadow)}.contact-form h2{margin:0;color:var(--ink);font-size:23px}.contact-form>p{margin:7px 0 25px;color:var(--muted);font-size:13px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px 14px}.field{min-width:0}.field.span-2{grid-column:1/-1}.field label{display:block;margin-bottom:7px;color:#535353;font-size:12px;font-weight:600}.field input,.field select,.field textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid #DFDFDF;border-radius:10px;outline:none;background:#FBFBFB;color:var(--ink);font-size:14px;transition:border-color .2s ease,box-shadow .2s ease}.field textarea{min-height:125px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#969696;box-shadow:0 0 0 3px rgba(95,95,95,.1)}.field input[type=file]{min-height:46px;padding:9px;font-size:12px}.field-help{margin:6px 0 0;color:#969696;font-size:11px}.consent-row{display:flex;align-items:flex-start;gap:9px;margin:19px 0 22px;color:#797979;font-size:12px;line-height:1.5}.consent-row input{width:16px;height:16px;margin:1px 0 0;accent-color:var(--navy)}.consent-row a{color:var(--navy);text-decoration:underline;text-underline-offset:2px}.form-notice{display:none;margin:15px 0 0;padding:13px 15px;border-radius:10px;background:#F2F2F2;color:#464646;font-size:13px}.form-notice.is-visible{display:block}.file-name{margin-top:6px;color:var(--muted);font-size:11px}
+    .site-footer{padding:48px 0 28px;background:#2B2B2B;color:#F4F4F4}.footer-main{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;padding-bottom:39px}.site-footer .brand-mark{width:140px;filter:grayscale(1) brightness(0) invert(1)}.footer-title{margin:0 0 11px;color:#CCCCCC;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}.footer-copy,.footer-links{color:#E3E3E3;font-size:13px}.footer-links{display:grid;gap:8px}.footer-links a:hover{color:white;text-decoration:underline;text-underline-offset:3px}.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:19px;border-top:1px solid rgba(255,255,255,.18);color:#C3C3C3;font-size:11px}.legal-details{margin-top:16px;color:#D3D3D3;font-size:11px}.legal-details summary{display:inline-block;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.legal-details p{max-width:660px;margin:10px 0 0;color:#D3D3D3;line-height:1.5}
+    .toast{position:fixed;z-index:50;right:24px;bottom:24px;max-width:min(380px,calc(100% - 36px));padding:14px 18px;border-radius:12px;background:#2B2B2B;color:white;box-shadow:0 14px 36px rgba(27,27,27,.25);font-size:13px;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .2s ease,transform .2s ease}.toast.is-visible{opacity:1;transform:translateY(0)}
+    @media(max-width:980px){.container,.header-inner,.hero-bottom{width:min(var(--content),calc(100% - 40px))}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.values-grid{grid-template-columns:repeat(3,1fr)}.brand-layout{gap:6%}.brand-stamp{min-height:330px}.contact-layout{gap:4%}.product-main{gap:42px}.product-large-visual{min-height:410px}}
+    @media(max-width:760px){.topline{min-height:29px;font-size:9px}.header-inner{min-height:68px;width:calc(100% - 32px);gap:10px}.brand-mark{width:122px;min-width:105px}.header-actions .button{display:none}.menu-toggle{display:inline-grid;place-items:center}.main-nav{position:fixed;inset:97px 0 auto;display:none;flex-direction:column;align-items:stretch;gap:0;padding:12px 22px 24px;border-bottom:1px solid var(--line);background:var(--paper);box-shadow:0 20px 24px rgba(41,41,41,.08)}.main-nav.is-open{display:flex}.main-nav a{padding:15px 0;border-bottom:1px solid var(--line);font-size:16px}
+      .hero-wrap{padding-top:0}.hero-stage{width:calc(100% - 32px);aspect-ratio:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:28px 24px 18px;border-radius:20px}.hero-stage::before{width:80vw;right:-28vw;top:60vw}.hero-copy .eyebrow{margin-bottom:13px;font-size:10px}.hero-copy h1{max-width:none;font-size:clamp(24px,6.8vw,34px);line-height:1.08}.hero-title-line{white-space:normal}.hero-copy>p:not(.eyebrow){max-width:430px;margin-top:13px;font-size:14px}.hero-buttons{gap:9px;margin-top:18px}.hero-buttons .button{min-height:45px;padding-inline:17px;font-size:12px}.hero-note{margin-top:17px;font-size:11px}.hero-art{min-height:250px;height:250px}.hero-ornament{width:64%}.hero-bottle{width:34%;max-width:155px}.hero-tag{right:7%;top:15%;padding:9px 11px;font-size:10px}.hero-side-note{left:5%;bottom:9%;max-width:125px;font-size:9px}.hero-bottom{width:calc(100% - 40px);padding:12px 0 20px;flex-wrap:wrap;gap:10px 16px;font-size:10px}
+      .section{padding:72px 0}.section.compact{padding:56px 0}.container{width:calc(100% - 40px)}.section-head{align-items:start;flex-direction:column;gap:15px;margin-bottom:25px}.section-head h2,.page-heading h1{font-size:37px}.section-head p,.page-heading p{font-size:14px}.product-grid{gap:12px}.product-card{padding:9px;border-radius:14px}.packshot{min-height:220px;border-radius:10px}.packshot img{width:min(43%,132px);max-height:198px}.product-card-body{padding:13px 3px 4px}.product-type{font-size:9px}.product-card h3{font-size:14px}.product-card p{margin:7px 0 12px;font-size:11px}.card-link{font-size:11px}.card-link span:last-child{width:26px;height:26px}
+      .brand-layout{grid-template-columns:1fr;gap:30px}.brand-stamp{order:2;min-height:270px}.brand-stamp img{width:54%}.brand-copy h2{font-size:43px}.brand-copy>p{margin-top:15px;font-size:14px}.values-grid{grid-template-columns:repeat(2,1fr);gap:10px}.value-card{min-height:178px;padding:17px 15px}.value-icon-placeholder{width:32px;height:32px;margin-bottom:18px}.value-card h3{font-size:14px}.value-card p{font-size:11px}.contact-band{grid-template-columns:1fr;gap:24px;padding:34px 26px}.contact-copy h2{font-size:37px}
+      .page-top{padding:34px 0 10px}.page-heading{padding:18px 0 24px}.catalog-grid{padding-bottom:60px}.product-detail-wrap{padding-top:25px}.product-main{grid-template-columns:1fr;gap:25px;padding:12px 0 38px}.product-large-visual{min-height:330px}.product-large-visual img{width:min(52%,210px)}.product-detail-copy h1{font-size:42px}.product-summary{margin:12px 0 20px;font-size:14px}.product-facts{grid-template-columns:1fr 1fr}.tab-list{gap:15px;overflow-x:auto;white-space:nowrap}.tab-button{min-height:52px;font-size:12px}.tab-panel{min-height:130px;padding:22px 0;font-size:14px}.contact-layout{grid-template-columns:1fr;gap:20px;padding:10px 0 65px}.contact-aside{padding:18px 0}.contact-aside h2{font-size:39px}.contact-form{padding:23px 18px;border-radius:17px}.contact-form h2{font-size:20px}.form-grid{grid-template-columns:1fr;gap:14px}.field.span-2{grid-column:auto}.footer-main{grid-template-columns:1fr 1fr;gap:28px 22px}.footer-main>div:first-child{grid-column:1/-1}.site-footer{padding-top:37px}.footer-bottom{font-size:10px}}
+    @media(max-width:390px){.container{width:calc(100% - 32px)}.hero-stage{width:calc(100% - 24px);padding:25px 19px 14px}.product-grid{grid-template-columns:1fr}.packshot{min-height:220px}.values-grid{grid-template-columns:1fr}.value-card{min-height:auto}.value-icon-placeholder{margin-bottom:10px}.product-facts{grid-template-columns:1fr}.footer-main{grid-template-columns:1fr}.footer-main>div:first-child{grid-column:auto}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+    /* Прототип 2: резиновая шапка и масштабируемая витрина. */
+    :root{--header-gutter:clamp(20px,3.6vw,72px)}
+    .footer-legal-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);padding-bottom:17px;color:#E3E3E3;font-size:13px}
+    .footer-legal-links a:nth-child(2){grid-column:2}
+    .footer-legal-links a:hover{color:white;text-decoration:underline;text-underline-offset:3px}
+    .header-inner{width:100%;max-width:none;padding-inline:var(--header-gutter);min-height:clamp(68px,6.2vw,92px);gap:clamp(14px,2.2vw,36px)}
+    .brand-mark{width:clamp(118px,11vw,168px);min-width:0;flex:0 1 auto}
+    .main-nav{flex:1 1 auto;justify-content:center;gap:clamp(14px,2.6vw,42px);min-width:0}
+    .header-actions{flex:0 0 auto}
+    .header-actions .button.small{min-height:clamp(38px,3vw,46px);padding-inline:clamp(13px,1.5vw,20px);font-size:clamp(11px,.95vw,14px)}
+    #products,.route[data-route="catalog"]{container-type:inline-size}
+    #products>.container,.route[data-route="catalog"]>.container{width:100%;max-width:none;padding-inline:clamp(20px,4cqw,76px)}
+    #products.section.compact{padding-block:clamp(48px,5.6cqw,100px)}
+    #products .section-head{gap:3cqw;margin-bottom:3cqw}
+    #products .section-head h2,.route[data-route="catalog"] .page-heading h1{font-size:clamp(32px,4cqw,64px)}
+    #products .text-link{font-size:clamp(12px,1.15cqw,18px)}
+    #products .product-grid,.route[data-route="catalog"] .product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5cqw}
+    #products .product-card,.route[data-route="catalog"] .product-card{padding:1.1cqw;border-radius:1.5cqw}
+    #products .packshot,.route[data-route="catalog"] .packshot{min-height:18cqw;border-radius:1cqw}
+    #products .packshot img,.route[data-route="catalog"] .packshot img{width:min(48%,12cqw);max-height:16cqw}
+    #products .product-card-body,.route[data-route="catalog"] .product-card-body{padding:1.3cqw .3cqw .3cqw}
+    #products .product-card h3,.route[data-route="catalog"] .product-card h3{font-size:clamp(13px,1.45cqw,22px)}
+    #products .product-card p,.route[data-route="catalog"] .product-card p{margin:.8cqw 0 1.2cqw;font-size:clamp(10px,1.03cqw,16px)}
+    #products .card-link,.route[data-route="catalog"] .card-link{font-size:clamp(10px,1.04cqw,16px)}
+    #products .card-link span:last-child,.route[data-route="catalog"] .card-link span:last-child{width:2.4cqw;height:2.4cqw}
+    .route[data-route="catalog"] .page-top{padding:4cqw 0 1.5cqw}
+    .route[data-route="catalog"] .breadcrumbs{font-size:clamp(11px,1cqw,15px)}
+    .route[data-route="catalog"] .catalog-tools{gap:1.4cqw;margin-bottom:1.5cqw}
+    .route[data-route="catalog"] .catalog-search{width:min(100%,36cqw)}
+    .route[data-route="catalog"] .catalog-search input{height:3.8cqw;min-height:42px;font-size:clamp(12px,1.05cqw,16px)}
+    .route[data-route="catalog"] .filter-chip{min-height:3.2cqw;padding-inline:1.4cqw;font-size:clamp(11px,1cqw,15px)}
+    .route[data-route="catalog"] .catalog-count{font-size:clamp(11px,1cqw,15px)}
+    @media(max-width:760px){
+      .header-inner{width:100%;padding-inline:20px;min-height:68px;gap:10px}
+      .brand-mark{width:clamp(118px,31vw,138px);min-width:105px}
+      .main-nav{flex:initial;justify-content:initial;gap:0}
+      #products.section.compact{padding-block:48px}
+      #products>.container,.route[data-route="catalog"]>.container{width:100%;padding-inline:20px}
+      #products .section-head{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:24px}
+      #products .section-head h2,.route[data-route="catalog"] .page-heading h1{font-size:clamp(30px,8vw,38px)}
+      #products .product-grid,.route[data-route="catalog"] .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      #products .product-card,.route[data-route="catalog"] .product-card{padding:9px;border-radius:14px}
+      #products .packshot,.route[data-route="catalog"] .packshot{min-height:clamp(170px,42vw,220px);border-radius:10px}
+      #products .packshot img,.route[data-route="catalog"] .packshot img{width:min(43%,132px);max-height:198px}
+      #products .product-card-body,.route[data-route="catalog"] .product-card-body{padding:13px 3px 4px}
+      #products .product-card h3,.route[data-route="catalog"] .product-card h3{font-size:14px}
+      #products .product-card p,.route[data-route="catalog"] .product-card p{margin:7px 0 12px;font-size:11px}
+      #products .card-link,.route[data-route="catalog"] .card-link{font-size:11px}
+      #products .card-link span:last-child,.route[data-route="catalog"] .card-link span:last-child{width:26px;height:26px}
+      .route[data-route="catalog"] .page-top{padding:34px 0 10px}
+      .route[data-route="catalog"] .catalog-tools{gap:15px;margin-bottom:18px}
+      .route[data-route="catalog"] .catalog-search{width:100%}
+      .route[data-route="catalog"] .catalog-search input{height:48px}
+      .route[data-route="catalog"] .filter-chip{min-height:39px;padding-inline:17px;font-size:13px}
+      .route[data-route="catalog"] .catalog-count{font-size:13px}
+      .footer-legal-links{grid-template-columns:1fr;gap:8px;padding-bottom:14px;font-size:12px}
+      .footer-legal-links a:nth-child(2){grid-column:1}
+    }
+    @media(max-width:390px){
+      #products .product-grid,.route[data-route="catalog"] .product-grid{grid-template-columns:1fr}
+      #products .packshot,.route[data-route="catalog"] .packshot{min-height:220px}
+    }
+    /* Прототип 3: 24:11 и масштабирование трёх блоков на десктопе. */
+    @media(min-width:981px){
+      #about,#values{container-type:inline-size;aspect-ratio:24/11;padding:0;overflow:hidden}
+      #about>.brand-layout{width:100%;max-width:none;height:100%;padding:4cqw;gap:4cqw;grid-template-columns:.9fr 1.1fr;align-items:center}
+      #about .brand-stamp{width:100%;height:82%;min-height:0;aspect-ratio:1;border-radius:2cqw}
+      #about .brand-stamp img{width:min(74%,28cqw)}
+      #about .brand-copy .section-kicker{margin-bottom:1cqw;font-size:clamp(11px,1cqw,14px)}
+      #about .brand-copy h2{font-size:clamp(32px,3.8cqw,52px)}
+      #about .brand-copy>p{max-width:none;margin-top:1.1cqw;font-size:clamp(13px,1.22cqw,18px);line-height:1.42}
+      #values{display:flex;align-items:center}
+      #values>.container{width:100%;max-width:none;height:100%;padding:3.4cqw 4cqw;display:flex;flex-direction:column;justify-content:center}
+      #values .section-head{margin:0 0 2.2cqw}
+      #values .section-head h2{font-size:clamp(32px,3.8cqw,52px)}
+      #values .values-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.1cqw}
+      #values .value-card{min-height:0;height:clamp(175px,17.5cqw,260px);padding:1.6cqw 1.35cqw;border-radius:1.3cqw}
+      #values .value-icon-placeholder{width:clamp(24px,2.4cqw,34px);height:clamp(24px,2.4cqw,34px);margin-bottom:1.8cqw}
+      #values .value-card h3{font-size:clamp(13px,1.35cqw,19px)}
+      #values .value-card p{margin-top:.8cqw;font-size:clamp(11px,1.05cqw,15px);line-height:1.5}
+      #contact{container-type:inline-size;padding:3cqw 0 4cqw}
+      #contact>.contact-band{width:calc(100% - 8cqw);max-width:none;height:auto;aspect-ratio:24/11;margin-inline:auto;padding:2.5cqw 3cqw;gap:3cqw;grid-template-columns:.7fr 1.3fr;align-items:start;border-radius:2cqw}
+      #contact .contact-band::after{width:22cqw;height:22cqw;top:-13cqw;box-shadow:0 0 0 3cqw rgba(255,255,255,.04),0 0 0 6.7cqw rgba(255,255,255,.025)}
+      #contact .contact-copy h2{font-size:clamp(30px,3.2cqw,46px)}
+      #contact .contact-band .eyebrow{margin-bottom:1.2cqw;font-size:clamp(10px,.95cqw,13px)}
+      #contact .contact-form{padding:clamp(16px,1.8cqw,26px);border-radius:1.5cqw}
+      #contact .contact-form h2{font-size:clamp(18px,1.6cqw,24px)}
+      #contact .contact-form>p{margin:.5cqw 0 1.1cqw;font-size:clamp(11px,.95cqw,14px)}
+      #contact .form-grid{gap:.9cqw .8cqw}
+      #contact .field label{margin-bottom:.35cqw;font-size:clamp(10px,.85cqw,12px)}
+      #contact .field input,#contact .field select,#contact .field textarea{min-height:3.1cqw;padding:.55cqw .8cqw;border-radius:.7cqw;font-size:clamp(11px,1cqw,14px)}
+      #contact .field textarea{min-height:6cqw}
+      #contact .field input[type=file]{min-height:3cqw;padding:.5cqw;font-size:clamp(10px,.85cqw,12px)}
+      #contact .consent-row{gap:.6cqw;margin:1cqw 0 1.1cqw;font-size:clamp(10px,.82cqw,12px);line-height:1.3}
+      #contact .consent-row input{width:1.1cqw;height:1.1cqw;flex:none}
+      #contact .contact-form .button{min-height:3.2cqw;padding-inline:1.3cqw;font-size:clamp(11px,1cqw,14px)}
+    }
+    .file-field{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .file-upload{position:relative;display:inline-flex;align-items:center;margin:0;cursor:pointer}
+    .file-upload input[type=file]{position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;border:0;border-radius:999px;opacity:0;cursor:pointer}
+    .file-upload input[type=file]:focus{box-shadow:none}
+    .file-upload-button{display:inline-flex;min-height:42px;align-items:center;justify-content:center;padding:0 17px;border:1px solid #C5C5C5;border-radius:999px;background:transparent;color:var(--navy);font-size:13px;font-weight:600;white-space:nowrap}
+    .file-upload:hover .file-upload-button{background:#F1F1F1;border-color:var(--navy)}
+    .file-upload:focus-within .file-upload-button{outline:3px solid #8D8D8D;outline-offset:3px}
+    .file-name{margin:0;color:var(--muted);font-size:12px}
+    .contact-form .form-submit{width:min(45%,320px);min-width:220px;max-width:100%;align-self:flex-start}
+    @media(max-width:760px){.contact-form .form-submit{width:auto;min-width:0;padding-inline:24px}}
+    .related-products{margin-top:24px;border-top:1px solid var(--line)}
+    .related-products .section-head h2{font-size:clamp(28px,3vw,40px)}
+    .catalog-more{display:flex;justify-content:flex-start;margin-top:2cqw}
+    @media(min-width:761px){
+      .route[data-route="catalog"] .catalog-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,min(36cqw,430px));align-items:center;gap:14px 2cqw}
+      .route[data-route="catalog"] #catalog-filters{grid-column:1;grid-row:1}
+      .route[data-route="catalog"] .catalog-search{grid-column:2;grid-row:1;width:100%}
+    }
+    @media(max-width:760px){
+      .catalog-more{margin-top:24px}
+      .route[data-route="catalog"] .catalog-tools{display:grid;grid-template-columns:1fr}
+      .route[data-route="catalog"] .catalog-search{grid-row:1;width:100%}
+      .route[data-route="catalog"] #catalog-filters{grid-row:2}
+    }
+    .site-footer{padding-block:clamp(32px,3.8vw,58px) clamp(20px,2.4vw,34px)}
+    .site-footer>.container{width:100%;max-width:none;padding-inline:var(--header-gutter,clamp(20px,3.6vw,72px))}
+    .site-footer .footer-main{gap:clamp(20px,4vw,70px)}
+    .site-footer .footer-legal-links{gap:clamp(20px,4vw,70px)}
+  </style>
+</head>
+<body>
+  <div class="topline"><span class="topline-dot"></span> HBL · Health Better Level</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="#home" aria-label="HBL – на главную"><img src="assets/hbl-logo.svg" alt="HBL – health better level"></a>
+      <nav class="main-nav" id="main-nav" aria-label="Главная навигация">
+        <a href="#about">О бренде</a><a href="#products">Продукция</a><a href="#contact">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button secondary small" href="#contact">Обратная связь <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true">☰</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="route is-active" data-route="home" aria-label="Главная">
+      <div class="hero-wrap">
+        <div class="hero-stage" id="top">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-mark"></span> Health Better Level</p>
+            <h1><span class="hero-title-line">Проверенная формула.</span><span class="hero-title-line">Проверенное качество.</span><span class="hero-title-line">Предсказуемый результат.</span></h1>
+            <p>HBL – Health Better Level. Бренд проверенных формул: отбираем то, что уже доказало себя, и внимательно следим за качеством.</p>
+            <div class="hero-buttons"><a class="button" href="#products">Наша продукция <span aria-hidden="true">↓</span></a><a class="button secondary" href="#about">О бренде</a></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-ornament"></div><div class="hero-bottle" id="hero-bottle"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <section class="section compact" id="products">
+        <div class="container">
+          <div class="section-head">
+            <div><h2>Наша продукция</h2></div>
+          </div>
+          <div class="product-grid" id="home-products" aria-live="polite"></div>
+          <div class="catalog-more"><a class="text-link" href="#catalog">Весь каталог <span aria-hidden="true">→</span></a></div>
+        </div>
+      </section>
+
+      <section class="section brand-section" id="about">
+        <div class="container brand-layout">
+          <div class="brand-stamp" aria-hidden="true"><img src="assets/hbl-logo.svg" alt=""></div>
+          <div class="brand-copy">
+            <p class="section-kicker">О бренде</p><h2>Здоровье высокого уровня</h2>
+            <p>Health Better Level. Здоровье высокого уровня. Проверенная формула, понятное происхождение, предсказуемый результат.</p>
+            <p>HBL появился из простого наблюдения: на рынке БАД слишком много «уникальных формул», за которыми стоит маркетинг, и слишком мало продуктов, за которыми стоит реальная производственная дисциплина. Мы пошли другим путём. Мы не создаём добавки с нуля и не экспериментируем на покупателе.</p>
+            <p>Мы отбираем проверенные формулы, которые годами подтверждают эффективность и безопасность, и следим за их производством на уровне, которому доверяем сами. Наша задача не удивить составом, а сделать так, чтобы заявленное в составе действительно работало. HBL. Это бренд проверенных формул. Мы знаем происхождение каждого продукта: из чего он, по какой технологии сделан и кем проверен. Если формула не подтвердила себя, она не попадёт под марку HBL.</p>
+            <p>Health Better Level не обещает чуда. Это проверенная формула, проверенное качество, предсказуемый результат.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section compact" id="values">
+        <div class="container">
+          <div class="section-head"><div><h2>Преимущества</h2></div></div>
+          <div class="values-grid" id="values-grid"></div>
+        </div>
+      </section>
+
+      <section class="section compact" id="contact">
+        <div class="container contact-band">
+          <div class="contact-copy"><p class="eyebrow"><span class="eyebrow-mark"></span> Обратная связь</p><h2>Вопрос или претензия</h2></div>
+          <form class="contact-form" id="contact-form">
+            <h2>Вопрос или претензия</h2><p>Поля со звёздочкой обязательны.</p>
+            <div class="form-grid">
+              <div class="field"><label for="contact-type">Тип обращения *</label><select id="contact-type" name="type" required><option value="">Выберите</option><option value="question">Вопрос / отзыв</option><option value="claim">Претензия</option></select></div>
+              <div class="field"><label for="contact-product">Продукт</label><select id="contact-product" name="product"><option value="">Не выбран</option></select></div>
+              <div class="field"><label for="contact-name">Имя *</label><input id="contact-name" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="contact-way">Телефон или e-mail *</label><input id="contact-way" name="contact" autocomplete="email" placeholder="Например, name@example.com" required></div>
+              <div class="field span-2"><label for="contact-message">Сообщение *</label><textarea id="contact-message" name="message" required></textarea></div>
+              <div class="field span-2 file-field"><label class="file-upload"><input id="contact-photo" name="photo" type="file" accept="image/*" aria-label="Прикрепить фото"><span class="file-upload-button">Прикрепить фото</span></label><div class="file-name" id="file-name" aria-live="polite">Файл не выбран</div></div>
+            </div>
+            <label class="consent-row" for="contact-consent"><input id="contact-consent" name="consent" type="checkbox" required><span>Я ознакомлен (а) с <a href="#privacy">Политикой конфиденциальности</a> и даю <a href="#consent">Согласие на обработку своих персональных данных</a>.</span></label>
+            <button class="button form-submit" type="submit">Отправить обращение</button>
+            <div class="form-notice" id="form-notice" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+    </section>
+
+    <section class="route" data-route="catalog" aria-label="Каталог продуктов">
+      <div class="container">
+        <div class="page-top">
+          <div class="breadcrumbs"><a href="#home">Главная</a><span aria-hidden="true">/</span><span>Продукция</span></div>
+          <div class="page-heading"><h1>Наша продукция</h1></div>
+        </div>
+        <div class="catalog-tools" aria-label="Поиск и фильтры каталога">
+          <div class="filters" id="catalog-filters" role="group" aria-label="Фильтр по категории"></div>
+          <label class="catalog-search">
+            <input id="catalog-search" type="search" placeholder="Поиск по товарам" aria-label="Поиск по товарам" autocomplete="off">
+            <svg class="catalog-search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.4" stroke="currentColor" stroke-width="1.7"></circle><path d="m15.5 15.5 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+          </label>
+        </div>
+        <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
+        <div class="product-grid catalog-grid" id="catalog-products"></div>
+      </div>
+    </section>
+
+    <section class="route" data-route="product" aria-label="Страница продукта">
+      <div class="container product-detail-wrap">
+        <div class="breadcrumbs"><a href="#home">Главная</a><span aria-hidden="true">/</span><a href="#products">Продукция</a><span aria-hidden="true">/</span><span id="product-breadcrumb">Продукт</span></div>
+        <div id="product-detail"></div>
+      </div>
+    </section>
+
+    <section class="route" data-route="privacy" aria-label="Политика конфиденциальности">
+      <div class="container">
+        <div class="page-top">
+          <div class="breadcrumbs"><a href="#home">Главная</a><span aria-hidden="true">/</span><span>Политика конфиденциальности</span></div>
+          <div class="page-heading"><h1>Политика конфиденциальности</h1></div>
+        </div>
+        <section class="document-list" aria-label="Содержание страницы"><div class="document-item">Текст страницы будет добавлен перед публикацией.</div></section>
+      </div>
+    </section>
+
+    <section class="route" data-route="consent" aria-label="Согласие на обработку персональных данных">
+      <div class="container">
+        <div class="page-top">
+          <div class="breadcrumbs"><a href="#home">Главная</a><span aria-hidden="true">/</span><span>Согласие на обработку персональных данных</span></div>
+          <div class="page-heading"><h1>Согласие на обработку персональных данных</h1></div>
+        </div>
+        <section class="document-list" aria-label="Содержание страницы"><div class="document-item">Текст страницы будет добавлен перед публикацией.</div></section>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div><a class="brand-mark" href="#home" aria-label="HBL – на главную"><img src="assets/hbl-logo.svg" alt="HBL – health better level"></a></div>
+        <div><p class="footer-copy">ООО «Фармкомплект»<br>Нижний Новгород</p></div>
+        <div><div class="footer-links"><a href="#about">О бренде</a><a href="#products">Продукция</a><a href="#contact">Вопрос или претензия</a></div></div>
+      </div>
+      <div class="footer-legal-links"><a href="#privacy">Политика конфиденциальности</a><a href="#consent">Согласие на обработку персональных данных</a></div>
+      <div class="footer-bottom"><span>© HBL · Health Better Level</span></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function(){
+      "use strict";
+      var products=[
+        {id:"omega-3",name:"Рыбий жир с Омега-3 350 мг",type:"Омега-3",category:"Омега-3",summary:"Биологически активная добавка к пище – дополнительный источник полиненасыщенных жирных кислот Омега-3, в том числе эйкозапентаеновой и докозагексаеновой кислот.",cardDescription:"БАД к пище – дополнительный источник Омега-3, включая ЭПК и ДГК.",form:"Мягкие желатиновые капсулы массой 1350 мг",amount:"Омега-3 – 700 мг в суточной дозе; ЭПК – 480 мг; ДГК – 180 мг",composition:"Рыбий жир (35% Омега-3); компоненты оболочки: желатин, глицерин (Е422, влагоудерживающий агент), вода, сорбат калия (Е202, консервант).",activeSubstances:"В суточной дозе: ПНЖК Омега-3 – 700 мг (35% АУП); эйкозапентаеновая кислота – 480 мг (80% АУП); докозагексаеновая кислота – 180 мг (26% АУП).",aupNote:"АУП – адекватный уровень потребления согласно Единым санитарно-эпидемиологическим и гигиеническим требованиям к товарам, подлежащим санитарно-эпидемиологическому надзору (контролю), приложение 5.",nutrition:"В 100 г продукта (в 1 капсуле): белки – 15,38 г (0,2 г), жиры – 73,1 г (0,95 г).",energy:"На 100 г – 2965 кДж / 719 ккал; в 1 капсуле – 38,55 кДж / 9,35 ккал.",use:"Взрослым по 1 капсуле 2 раза в день во время еды. Продолжительность приёма – 1 месяц. Перед применением рекомендуется проконсультироваться с врачом.",contraindications:"Индивидуальная непереносимость компонентов продукта, беременность, кормление грудью.",storage:"Хранить в сухом, защищённом от прямых солнечных лучей и недоступном для детей месте при температуре не выше +20 °C.",shelfLife:"2 года от даты изготовления.",registration:"RU.77.99.11.003.R.002197.08.23.",technicalConditions:"ТУ 10.89.19-171-47417078-2023.",manufacturer:"ООО «Миофарм», 117292, г. Москва, ул. Вавилова, д. 57а. Адрес производства: 143517, Московская область, Истринский район, сельское поселение Букаревское, п. Глебовский, ул. Советская, стр. 11. Телефон: +7 (499) 685-48-39.",sourceNote:"Источник: проект этикетки 2023 года. Сведения требуют сверки с утверждённой редакцией."},
+        {id:"q10",name:"Коэнзим Q10 – 100 мг",type:"Коэнзим",category:"Витамины и коферменты",summary:"Биологически активная добавка к пище – источник коэнзима Q10.",form:"Капсулы",amount:"100 мг в 1 капсуле",composition:"Микрокристаллическая целлюлоза, коэнзим Q10 (убихинон), желатиновая капсула, магниевая соль стеариновой кислоты.",use:"В проекте этикетки указано: взрослым по 1 капсуле 1 раз в день во время еды. Продолжительность приёма – 1 месяц.",sourceNote:"В проекте этикетки описаны два варианта капсулы; состав и маркировку нужно подтвердить."},
+        {id:"iron",name:"Железа фумарат М",type:"Минералы",category:"Минералы",summary:"Биологически активная добавка к пище – дополнительный источник железа.",form:"Желатиновые капсулы",amount:"19 мг в 1 капсуле",composition:"Микрокристаллическая целлюлоза, железа (II) фумарат, агент антислеживающий, желатиновая капсула.",use:"В проекте этикетки указаны разные рекомендации для мужчин и женщин. Перед размещением требуется подтвердить актуальную редакцию.",sourceNote:"Приложенный документ обозначен как проект этикетки 2022 года."},
+        {id:"daily-max",name:"Витаминно-минеральный комплекс Дейли Макс",type:"Витамины",category:"Витамины и коферменты",summary:"Витаминно-минеральный комплекс. Сведения о составе приведены в проекте этикетки.",form:"Таблетки",amount:"Масса таблетки – 1500 мг",composition:"Содержит витамины и минералы; полный состав – в проекте этикетки.",use:"В проекте этикетки указано: взрослым по 1 таблетке 1 раз в день во время еды. Продолжительность приёма – 1 месяц.",sourceNote:"Сведения взяты из проекта этикетки и требуют сверки с утверждёнными материалами."},
+        {id:"inositol",name:"Инозитол",type:"Витамины и коферменты",category:"Витамины и коферменты",summary:"Биологически активная добавка к пище – источник инозита.",form:"Капсулы",amount:"1500 мг в суточной дозе",composition:"Инозитол, желатиновая капсула, магниевая соль стеариновой кислоты, аморфный диоксид кремния.",use:"В проекте этикетки указано: взрослым по 2 капсулы 1 раз в день во время еды. Продолжительность приёма – 1 месяц.",sourceNote:"Сведения взяты из проекта этикетки от заказчика."},
+        {id:"magnesium",name:"Магний В6 Макс табс",type:"Минералы",category:"Минералы",summary:"Биологически активная добавка к пище – дополнительный источник магния и витамина В6.",form:"Таблетки",amount:"400 мг магния и 6 мг витамина В6 в суточной дозе",composition:"Магния цитрат, микрокристаллическая целлюлоза, натрия крахмала гликолят, поливинилпирролидон, магниевая соль стеариновой кислоты, диоксид кремния, пиридоксина гидрохлорид.",use:"В проекте этикетки указано: взрослым принимать по 4 таблетки в день во время еды. Продолжительность приёма – 1 месяц.",sourceNote:"Сведения взяты из проекта этикетки от заказчика."},
+        {id:"product-7",name:"Название продукта",type:"Продукт HBL",category:"Скоро",summary:"Информация не добавлена.",form:"Не указана",amount:"Не указано",composition:"",use:"",sourceNote:"",pending:true},
+        {id:"product-8",name:"Название продукта",type:"Продукт HBL",category:"Скоро",summary:"Информация не добавлена.",form:"Не указана",amount:"Не указано",composition:"",use:"",sourceNote:"",pending:true}
+      ];
+      var principles=[
+        {title:"Проверенные формулы",text:"Только то, что уже подтвердило себя на практике."},
+        {title:"Понятное происхождение",text:"Знаем и указываем, из чего продукт, по какой технологии сделан и кем проверен."},
+        {title:"Контроль качества на каждом этапе",text:"От отбора формулы до упаковки, внимательно следим за тем, что попадает под марку HBL."},
+        {title:"Честный состав",text:"Заявленное соответствует фактическому, без ложных обещаний и преувеличений."},
+        {title:"Ответственный подход",text:"Под маркой HBL выходит только то, что мы готовы рекомендовать сами."}
+      ];
+      var toastTimer;
+      function escapeText(text){return String(text).replace(/[&<>"']/g,function(ch){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch];});}
+      function bottleSvg(product,className){
+        return '<img class="'+(className||"")+'" src="assets/hbl-bottle-gray.png" alt="Условная визуализация упаковки '+escapeText(product.name)+'">';
+      }
+      function cardMarkup(product){
+        return '<a class="product-card" href="#product/'+encodeURIComponent(product.id)+'" aria-label="Открыть: '+escapeText(product.name)+'"><div class="packshot">'+bottleSvg(product,"")+'</div><div class="product-card-body"><h3>'+escapeText(product.name)+'</h3>'+(product.cardDescription?'<p>'+escapeText(product.cardDescription)+'</p>':'')+'<div class="card-link"><span>Подробнее</span><span aria-hidden="true">→</span></div></div></a>';
+      }
+      function renderCards(target,list){target.innerHTML=list.map(cardMarkup).join("");}
+      document.getElementById("hero-bottle").innerHTML=bottleSvg(products[5],"hero-pack");
+      renderCards(document.getElementById("home-products"),products);
+      document.getElementById("values-grid").innerHTML=principles.map(function(item){return'<article class="value-card"><span class="value-icon-placeholder" aria-hidden="true"></span><h3>'+escapeText(item.title)+'</h3><p>'+escapeText(item.text)+'</p></article>';}).join("");
+      var productSelect=document.getElementById("contact-product");
+      products.forEach(function(product){var option=document.createElement("option");option.value=product.id;option.textContent=product.pending?"Название продукта уточняется":product.name;productSelect.appendChild(option);});
+      var selectedCategory="all";
+      var catalogSearch=document.getElementById("catalog-search");
+      var catalogFilters=document.getElementById("catalog-filters");
+      var catalogProducts=document.getElementById("catalog-products");
+      var catalogCount=document.getElementById("catalog-count");
+      function productCountLabel(count){var lastTwo=count%100,last=count%10;return count+" "+(lastTwo>=11&&lastTwo<=14?"товаров":last===1?"товар":last>=2&&last<=4?"товара":"товаров");}
+      function normalizeSearch(value){return String(value||"").replace(/\u00a0/g," ").toLocaleLowerCase("ru");}
+      function renderCatalogFilters(){
+        var categories=Array.from(new Set(products.filter(function(product){return !product.pending&&product.category;}).map(function(product){return product.category;})));
+        catalogFilters.innerHTML='<button class="filter-chip is-active" type="button" data-category="all" aria-pressed="true">Все товары</button>'+categories.map(function(category){return'<button class="filter-chip" type="button" data-category="'+escapeText(category)+'" aria-pressed="false">'+escapeText(category)+'</button>';}).join("");
+      }
+      function renderCatalog(){
+        var query=normalizeSearch(catalogSearch.value.trim());
+        var matches=products.filter(function(product){
+          var categoryMatch=selectedCategory==="all"||product.category===selectedCategory;
+          var searchable=normalizeSearch([product.name,product.type,product.category,product.summary,product.composition,product.form,product.amount].join(" "));
+          return categoryMatch&&(!query||searchable.indexOf(query)!==-1);
+        });
+        catalogCount.textContent=productCountLabel(matches.length);
+        catalogProducts.innerHTML=matches.length?matches.map(cardMarkup).join(""):'<div class="catalog-empty">Ничего не найдено. Попробуйте изменить запрос или выбрать другую категорию.</div>';
+      }
+      renderCatalogFilters();
+      renderCatalog();
+      catalogSearch.addEventListener("input",renderCatalog);
+      catalogFilters.addEventListener("click",function(event){
+        var button=event.target.closest("[data-category]");if(!button)return;
+        selectedCategory=button.getAttribute("data-category");
+        catalogFilters.querySelectorAll("[data-category]").forEach(function(item){var active=item===button;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",active?"true":"false");});
+        renderCatalog();
+      });
+      function showToast(message){var toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("is-visible");window.clearTimeout(toastTimer);toastTimer=window.setTimeout(function(){toast.classList.remove("is-visible");},3400);}
+      function tabBody(product,tab){
+        if(product.pending){return'<h2>'+ (tab==="description"?"О продукте":tab==="composition"?"Состав":tab==="use"?"Рекомендации":"Документы")+'</h2><p>Информация не добавлена.</p>';}
+        if(tab==="description")return'<h2>О продукте</h2><p>'+escapeText(product.summary)+'</p>';
+        if(tab==="composition")return'<h2>Состав</h2><p>'+escapeText(product.composition)+'</p>'+(product.activeSubstances?'<p><strong>Активные вещества:</strong> '+escapeText(product.activeSubstances)+'</p>':'')+(product.nutrition?'<p><strong>Пищевая ценность:</strong> '+escapeText(product.nutrition)+'</p>':'')+(product.energy?'<p><strong>Энергетическая ценность:</strong> '+escapeText(product.energy)+'</p>':'')+(product.aupNote?'<p>'+escapeText(product.aupNote)+'</p>':'');
+        if(tab==="use")return'<h2>Способ применения</h2><p>'+escapeText(product.use)+'</p>'+(product.contraindications?'<p><strong>Противопоказания:</strong> '+escapeText(product.contraindications)+'</p>':'')+(product.storage?'<p><strong>Условия хранения:</strong> '+escapeText(product.storage)+'</p>':'')+(product.shelfLife?'<p><strong>Срок годности:</strong> '+escapeText(product.shelfLife)+'</p>':'');
+        if(product.registration||product.technicalConditions||product.manufacturer)return'<h2>Документы и изготовитель</h2>'+(product.registration?'<p><strong>Свидетельство о государственной регистрации:</strong> '+escapeText(product.registration)+'</p>':'')+(product.technicalConditions?'<p><strong>Технические условия:</strong> '+escapeText(product.technicalConditions)+'</p>':'')+(product.manufacturer?'<p><strong>Изготовитель и организация для приёма претензий:</strong> '+escapeText(product.manufacturer)+'</p>':'')+(product.id==="omega-3"&&product.sourceNote?'<p class="non-medicine">'+escapeText(product.sourceNote)+'</p>':'');
+        return'<h2>Документы</h2><div class="document-list"><div class="document-item">Материалы не добавлены.</div></div>';
+      }
+      function renderProductDetail(id){
+        var product=products.find(function(item){return item.id===id;});if(!product)product=products[0];
+        document.getElementById("product-breadcrumb").textContent=product.pending?"Продукт":product.name;
+        var summary=product.pending?"Информация не добавлена.":product.summary,form=product.pending?"Не указана":product.form,amount=product.pending?"Не указано":product.amount;
+        var detail=document.getElementById("product-detail");
+        var relatedProducts=products.filter(function(item){return item.id!==product.id&&!item.pending;}).slice(0,4);
+        var relatedMarkup='<section class="section compact related-products" aria-labelledby="related-products-heading"><div class="section-head"><div><h2 id="related-products-heading">Смотреть также</h2></div></div><div class="product-grid">'+relatedProducts.map(cardMarkup).join("")+'</div></section>';
+        detail.innerHTML='<div class="product-main"><div class="product-large-visual">'+bottleSvg(product,"")+'</div><div class="product-detail-copy"><h1 id="product-title" tabindex="-1">'+escapeText(product.name)+'</h1><p class="product-summary">'+escapeText(summary)+'</p><dl class="product-facts"><div class="fact"><dt>Форма выпуска</dt><dd>'+escapeText(form)+'</dd></div><div class="fact"><dt>Содержание / размер</dt><dd>'+escapeText(amount)+'</dd></div></dl><div class="purchase-row"><button class="button small" type="button" data-market="Ozon">Купить на Ozon</button><button class="button secondary small" type="button" data-market="Wildberries">Купить на Wildberries</button></div>'+(product.pending?"":'<p class="non-medicine">Не является лекарственным средством.</p>')+'</div></div><div class="product-tabs"><div class="tab-list" role="tablist" aria-label="Информация о продукте"><button class="tab-button" type="button" role="tab" id="tab-description" aria-selected="true" aria-controls="tab-panel" data-tab="description">Описание</button><button class="tab-button" type="button" role="tab" id="tab-composition" aria-selected="false" aria-controls="tab-panel" data-tab="composition">Состав</button><button class="tab-button" type="button" role="tab" id="tab-use" aria-selected="false" aria-controls="tab-panel" data-tab="use">Способ применения</button><button class="tab-button" type="button" role="tab" id="tab-documents" aria-selected="false" aria-controls="tab-panel" data-tab="documents">Документы</button></div><div class="tab-panel" id="tab-panel" role="tabpanel" aria-labelledby="tab-description">'+tabBody(product,"description")+'</div></div>'+relatedMarkup;
+        detail.setAttribute("data-current-product",product.id);
+      }
+      function routeFromHash(){
+        var value=decodeURIComponent(location.hash.slice(1)),route="home",productId="",anchor="";
+        if(value.indexOf("product/")===0){route="product";productId=value.slice("product/".length);}
+        else if(value==="catalog")route="catalog";
+        else if(value==="privacy")route="privacy";
+        else if(value==="consent")route="consent";
+        else if(value&&value!=="home")anchor=value;
+        document.querySelectorAll(".route").forEach(function(view){view.classList.toggle("is-active",view.getAttribute("data-route")===route);});
+        document.body.classList.remove("menu-open");document.getElementById("main-nav").classList.remove("is-open");document.getElementById("menu-toggle").setAttribute("aria-expanded","false");document.getElementById("menu-toggle").setAttribute("aria-label","Открыть меню");
+        if(route==="product"){renderProductDetail(productId);document.getElementById("product-title").focus({preventScroll:true});}
+        if(anchor){window.setTimeout(function(){var target=document.getElementById(anchor);if(target){target.scrollIntoView({behavior:"smooth",block:"start"});}else window.scrollTo(0,0);},20);}else window.scrollTo(0,0);
+      }
+      window.addEventListener("hashchange",routeFromHash);routeFromHash();
+      document.addEventListener("click",function(event){
+        var market=event.target.closest("[data-market]");if(market){showToast("Ссылка на "+market.getAttribute("data-market")+" добавится после получения адреса карточки.");return;}
+        var tab=event.target.closest("[data-tab]");
+        if(tab){var product=products.find(function(item){return item.id===document.getElementById("product-detail").getAttribute("data-current-product");});document.querySelectorAll(".tab-button").forEach(function(button){var selected=button===tab;button.setAttribute("aria-selected",selected?"true":"false");button.tabIndex=selected?0:-1;});var panel=document.getElementById("tab-panel");panel.innerHTML=tabBody(product,tab.getAttribute("data-tab"));panel.setAttribute("aria-labelledby",tab.id);return;}
+      });
+      document.querySelectorAll("#main-nav a").forEach(function(link){link.addEventListener("click",function(){document.getElementById("menu-toggle").setAttribute("aria-expanded","false");document.getElementById("main-nav").classList.remove("is-open");document.body.classList.remove("menu-open");});});
+      document.getElementById("menu-toggle").addEventListener("click",function(){var menu=document.getElementById("main-nav"),open=this.getAttribute("aria-expanded")!=="true";this.setAttribute("aria-expanded",open?"true":"false");this.setAttribute("aria-label",open?"Закрыть меню":"Открыть меню");menu.classList.toggle("is-open",open);document.body.classList.toggle("menu-open",open);});
+      document.getElementById("contact-photo").addEventListener("change",function(){document.getElementById("file-name").textContent=this.files&&this.files.length?this.files[0].name:"Файл не выбран";});
+      document.getElementById("contact-form").addEventListener("submit",function(event){event.preventDefault();if(!this.reportValidity())return;var notice=document.getElementById("form-notice");notice.textContent="Данные заполнены корректно. Отправка в этой версии пока не подключена.";notice.classList.add("is-visible");});
+      document.addEventListener("keydown",function(event){
+        if(event.key==="Escape"){var menu=document.getElementById("main-nav");if(menu.classList.contains("is-open")){menu.classList.remove("is-open");document.body.classList.remove("menu-open");document.getElementById("menu-toggle").setAttribute("aria-expanded","false");document.getElementById("menu-toggle").setAttribute("aria-label","Открыть меню");document.getElementById("menu-toggle").focus();}}
+        if((event.key==="ArrowRight"||event.key==="ArrowLeft")&&event.target.matches('[role="tab"]')){var tabs=Array.prototype.slice.call(document.querySelectorAll('[role="tab"]')),current=tabs.indexOf(event.target),offset=event.key==="ArrowRight"?1:-1,next=tabs[(current+offset+tabs.length)%tabs.length];next.focus();next.click();}
+      });
+    }());
+  </script>
+</body>
+</html>
+
